@@ -1,0 +1,35 @@
+stages:
+  - test
+  - build
+  - deploy
+
+hello_world:
+  stage: test
+  script:
+    - echo "Hello from GitLab Runner!"
+    - echo "Runner is working!"
+    - whoami
+
+system_info:
+  stage: test
+  script:
+    - echo "=== System Information ==="
+    - uname -a
+    - cat /etc/os-release
+    - df -h
+
+build_example:
+  stage: build
+  script:
+    - echo "=== Build Stage ==="
+    - echo "Building application..."
+    - sleep 2
+    - echo "Build complete!"
+
+deploy_example:
+  stage: deploy
+  script:
+    - echo "=== Deploy Stage ==="
+    - echo "Deploying to production..."
+    - sleep 1
+    - echo "Deploy complete!"
